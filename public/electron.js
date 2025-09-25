@@ -15,6 +15,7 @@ function createWindow() {
     minWidth: 1200,
     minHeight: 759,
     resizable: false,
+    icon: path.join(__dirname, 'logo.png'),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
