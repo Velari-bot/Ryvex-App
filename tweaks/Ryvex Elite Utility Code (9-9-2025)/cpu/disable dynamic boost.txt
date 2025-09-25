@@ -1,0 +1,1 @@
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\Intelppm" /v "AllowDynamicBoost" /t REG_DWORD /d 0 /f

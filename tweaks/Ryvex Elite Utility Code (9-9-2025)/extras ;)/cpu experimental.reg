@@ -1,0 +1,27 @@
+Windows Registry Editor Version 5.00
+
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ResourcePolicyStore\PolicySets\DefaultPolicySet]
+"CPU"="UnmanagedAboveNormal"
+"IO"="NoCap"
+"Memory"="NoCap"
+"Flags"="Foreground"
+"Importance"="Critical"
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ResourcePolicyStore\PolicySets\CortanaBackgroundPolicySet]
+"CPU"="UnmanagedAboveNormal"
+"IO"="NoCap"
+"Memory"="NoCap"
+"Flags"="Foreground"
+"Importance"="Critical"
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ResourcePolicyStore\PolicySets\SystemBackgroundPolicySet]
+"CPU"="UnmanagedAboveNormal"
+"IO"="NoCap"
+"Memory"="NoCap"
+"Flags"="Foreground"
+"Importance"="Critical"
+
+; Optional: Raise Tier2 threshold to 100 to reduce premature demotion to lower power/resource states
+[HKEY_LOCAL_MACHINE\SYSTEM\ResourcePolicyStore\TierThresholds]
+"Tier2"=dword:00000064

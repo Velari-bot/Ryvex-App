@@ -1,0 +1,1 @@
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\a7066653-8d6c-40a8-910e-a1f54b84c7e5\19cabb33-0000-0000-0000-000000000000" /v "Attributes" /t REG_DWORD /d 0 /f

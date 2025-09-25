@@ -1,0 +1,1 @@
+reg add "HKCU\Control Panel\Desktop" /v "AdaptiveDisplayBrightness" /t REG_DWORD /d 0 /f

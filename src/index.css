@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #3d9dff;
+  --primary-dark: #0f2a7a;
+  --background: #141414;
+  --card-bg: #1c1c1c;
+  --glow: rgba(60, 140, 255, 0.5);
+  --glow-light: rgba(60, 140, 255, 0.3);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--background);
+  color: #ffffff;
+  overflow: hidden;
+  min-height: 100vh;
+  /* Performance optimizations */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: auto;
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Custom cursor styles */
+.cursor-wait {
+  cursor: wait !important;
+}
+
+.cursor-text {
+  cursor: text !important;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Custom button styles */
+@layer components {
+  .btn-primary {
+    background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 0 8px var(--glow);
+    @apply text-white font-bold py-3 px-6 rounded-lg transition-all duration-200 cursor-pointer;
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 0 12px var(--glow);
+  }
+  
+  .btn-secondary {
+    @apply bg-white bg-opacity-10 hover:bg-opacity-20 text-white border border-white border-opacity-20 font-semibold py-2 px-4 rounded-lg transition-all duration-200 cursor-pointer backdrop-blur-sm;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white hover:bg-opacity-10 text-ryvex-blue border border-ryvex-blue hover:border-ryvex-blue-hover font-semibold py-2 px-4 rounded-lg transition-all duration-200 cursor-pointer;
+    box-shadow: 0 0 8px var(--glow);
+  }
+  
+  .btn-ghost:hover {
+    box-shadow: 0 0 15px var(--glow);
+  }
+  
+  .input-field {
+    @apply bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-gray-400 px-4 py-3 rounded-lg focus:outline-none focus:border-ryvex-blue focus:ring-1 focus:ring-ryvex-blue transition-all duration-200 cursor-text backdrop-blur-sm;
+  }
+  
+  .card {
+    background: var(--card-bg);
+    box-shadow: 0 0 8px var(--glow);
+    @apply border border-white border-opacity-10 rounded-xl p-6 backdrop-blur-sm transition-all duration-200;
+  }
+  
+  .card:hover {
+    box-shadow: 0 0 12px var(--glow);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 10px rgba(0, 255, 170, 0.3);
+  }
+  
+  .glow-accent-strong {
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.5), 0 0 40px rgba(0, 255, 170, 0.3);
+  }
+}
+
+/* Animation classes */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px #00FFAA;
+  }
+  100% {
+    box-shadow: 0 0 20px #00FFAA, 0 0 30px #00FFAA;
+  }
+}
+
+/* Animation delays for staggered effects */
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-3000 {
+  animation-delay: 3s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Enhanced glow effects */
+.glow-ryvex-blue {
+  box-shadow: 0 0 20px rgba(0, 174, 239, 0.4), 0 0 40px rgba(0, 174, 239, 0.2);
+}
+
+.glow-ryvex-blue-strong {
+  box-shadow: 0 0 30px rgba(0, 174, 239, 0.6), 0 0 60px rgba(0, 174, 239, 0.3), 0 0 90px rgba(0, 174, 239, 0.1);
+}
+
+/* Disable animations on low-end systems and reduce motion for better performance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow,
+  .animate-slide-in,
+  .animate-fade-in,
+  .animate-pulse {
+    animation: none !important;
+  }
+  
+  * {
+    transition: none !important;
+  }
+  
+  .animation-delay-1000,
+  .animation-delay-2000,
+  .animation-delay-3000,
+  .animation-delay-4000 {
+    animation-delay: 0s !important;
+  }
+}
+
+/* Performance optimizations - reduce heavy effects */
+* {
+  will-change: auto;
+}
+
+/* Reduce transition complexity */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.card,
+.input-field {
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Remove transform animations that cause repaints */
+.btn-primary:hover,
+.card:hover {
+  transform: none !important;
+}
