@@ -86,24 +86,91 @@ export const verifyLicenseKey = async (licenseKey: string): Promise<{ success: b
 // Get user profile from Firestore
 export const getUserProfile = async (uid: string): Promise<UserProfile | null> => {
   try {
+    console.log('👤 Getting user profile for UID:', uid);
     const userDoc = await getDoc(doc(db, 'users', uid));
     
     if (userDoc.exists()) {
       const data = userDoc.data();
+      console.log('📄 User profile data from Firebase:', data);
+      
+      // Check for active subscriptions in the user profile document
+      let hasActiveSubscription = false;
+      
+      // Check tweakAppSubscription (pro subscription)
+      if (data.tweakAppSubscription) {
+        console.log('📋 Found tweakAppSubscription in user profile:', data.tweakAppSubscription);
+        
+        if (data.tweakAppSubscription.isActive === true) {
+          // Check if not expired
+          if (data.tweakAppSubscription.endDate) {
+            const endDate = new Date(data.tweakAppSubscription.endDate.toDate());
+            const now = new Date();
+            console.log('📅 Pro subscription end date:', endDate, 'Current date:', now, 'Is valid:', endDate > now);
+            
+            if (endDate > now) {
+              hasActiveSubscription = true;
+              console.log('✅ Active PRO subscription found in user profile!');
+            } else {
+              console.log('⚠️ PRO subscription expired');
+            }
+          } else {
+            hasActiveSubscription = true;
+            console.log('✅ Active PRO subscription found (no end date)!');
+          }
+        } else {
+          console.log('⚠️ PRO subscription is not active:', data.tweakAppSubscription.isActive);
+        }
+      }
+      
+      // Check subscriptions array (elite_utility)
+      if (data.subscriptions && Array.isArray(data.subscriptions)) {
+        console.log('📋 Found subscriptions array in user profile:', data.subscriptions);
+        
+        for (const subscription of data.subscriptions) {
+          if (subscription.isActive === true) {
+            // Check if not expired
+            if (subscription.endDate) {
+              const endDate = new Date(subscription.endDate.toDate());
+              const now = new Date();
+              console.log('📅 Subscription end date:', endDate, 'Current date:', now, 'Is valid:', endDate > now);
+              
+              if (endDate > now) {
+                hasActiveSubscription = true;
+                console.log('✅ Active subscription found in user profile:', subscription.type);
+                break;
+              } else {
+                console.log('⚠️ Subscription expired:', subscription.type);
+              }
+            } else {
+              hasActiveSubscription = true;
+              console.log('✅ Active subscription found (no end date):', subscription.type);
+              break;
+            }
+          } else {
+            console.log('⚠️ Subscription is not active:', subscription.type, subscription.isActive);
+          }
+        }
+      }
+      
+      // Determine final user status
+      const userStatus = hasActiveSubscription ? 'PRO' : (data.userStatus || 'FREE');
+      console.log('🎯 Final user status determined:', userStatus, '(hasActiveSubscription:', hasActiveSubscription, ', original status:', data.userStatus, ')');
+      
       return {
         uid,
         email: data.email,
         licenseKey: data.licenseKey,
-        userStatus: data.userStatus || 'FREE',
+        userStatus,
         subscriptionExpiresAt: data.subscriptionExpiresAt?.toDate(),
         createdAt: data.createdAt?.toDate(),
         lastLoginAt: data.lastLoginAt?.toDate()
       };
     }
     
+    console.log('❌ No user profile found in Firebase');
     return null;
   } catch (error) {
-    console.error('Error getting user profile:', error);
+    console.error('❌ Error getting user profile:', error);
     return null;
   }
 };
